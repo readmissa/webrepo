@@ -506,6 +506,7 @@ nav.scrolled{border-color:var(--border)}
    MOCKUP SHOWCASE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 .mockup-section{
+  position:relative;
   background:var(--c2);
   border-top:1px solid var(--border2);
   border-bottom:1px solid var(--border2);
@@ -821,8 +822,48 @@ footer{
   .reveal{opacity:1;transform:none}
 }
 
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FAQ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.faq-list{max-width:760px;margin-top:36px}
+.faq-item{
+  border:1px solid var(--border);
+  border-radius:var(--rad-card);
+  background:var(--color-white);
+  padding:20px 24px;
+  margin-bottom:12px;
+}
+.faq-q{
+  font-family:'Manrope',sans-serif;
+  font-weight:700;font-size:16px;color:var(--text1);
+  cursor:pointer;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;
+}
+.faq-q::-webkit-details-marker{display:none}
+.faq-q::after{
+  content:'+';
+  font-size:20px;font-weight:400;color:var(--teal2);
+  flex-shrink:0;transition:transform .2s;
+}
+.faq-item[open] .faq-q::after{transform:rotate(45deg)}
+.faq-a{
+  font-size:14.5px;line-height:1.7;color:var(--text2);
+  margin-top:14px;
+}
+
 /* ━━ ECG HEARTBEAT LINE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-#rms-ecg{
+.ecg-strip{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:100vw;
+  transform:translateX(-50%);
+  pointer-events:none;
+  z-index:1;
+}
+.rms-ecg{
   position:absolute;
   inset:0;
   width:100%;
@@ -832,7 +873,7 @@ footer{
   opacity:1;
 }
 @media(prefers-reduced-motion:reduce){
-  #rms-ecg{display:none}
+  .ecg-strip,.rms-ecg{display:none}
 }
 
 /* ━━ COOKIE BANNER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
@@ -907,8 +948,9 @@ footer{
       <li><a href="#platform">Platform</a></li>
       <li><a href="#features">Features</a></li>
       <li><a href="#validation">Validation</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
-    <button class="nav-cta" onclick="scrollTo({top:document.getElementById('waitlist').offsetTop,behavior:'smooth'})">Get early access</button>
+    <button class="nav-cta" onclick="rmsScrollTo('waitlist')">Get early access</button>
     <button class="hamburger" id="hamBtn" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
@@ -919,6 +961,7 @@ footer{
   <a href="#platform" onclick="closeMob()">Platform</a>
   <a href="#features" onclick="closeMob()">Features</a>
   <a href="#validation" onclick="closeMob()">Validation</a>
+  <a href="#faq" onclick="closeMob()">FAQ</a>
   <a href="#waitlist" onclick="closeMob()">Get early access →</a>
 </div>
 
@@ -951,7 +994,7 @@ footer{
       </p>
 
       <div class="hero-actions">
-        <button class="btn-primary" onclick="scrollTo({top:document.getElementById('waitlist').offsetTop,behavior:'smooth'})">
+        <button class="btn-primary" onclick="rmsScrollTo('waitlist')">
           Join the waitlist
           <svg style="display:inline;vertical-align:middle;margin-left:6px" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
@@ -1118,6 +1161,7 @@ footer{
 
 <!-- ████ MOCKUP SHOWCASE ████ -->
 <section class="section mockup-section">
+  <div class="ecg-strip" aria-hidden="true"><canvas class="rms-ecg"></canvas></div>
   <div class="wrap">
     <div class="mockup-header">
       <div class="eyebrow reveal">Live Product</div>
@@ -1130,7 +1174,6 @@ footer{
     </div>
 
     <div class="mockup-stage">
-      <canvas id="rms-ecg" aria-hidden="true"></canvas>
       <!-- Patient panel -->
       <div class="mockup-panel active" id="panelPatient">
         <div class="phone-device">
@@ -1303,24 +1346,7 @@ footer{
         <div class="val-role">CEO & Co-Founder · Biomedical Science background</div>
         <div class="val-chip">
           <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Clinical Co-Founder
-        </div>
-      </div>
-      <div class="val-card reveal d2">
-        <div class="val-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <p class="val-q">"HTE will provide strategic guidance to align Readmissa with NHS procurement frameworks and health economic assessment support ensuring a scalable, seamless route to market."</p>
-        <div class="val-divider"></div>
-        <div class="val-name">NHS Procurement Support</div>
-        <div class="val-role">Health Economic Assessment · Route-to-market guidance</div>
-        <div class="val-chip">
-          <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          EF London Fall 2026
+          Co-founder & Living Experience
         </div>
       </div>
       <div class="val-card reveal">
@@ -1335,23 +1361,6 @@ footer{
         <div class="val-divider"></div>
         <div class="val-name">OVH Cloud Startup Accelerator</div>
         <div class="val-role">€10,000 Cloud Credits · Accepted 2026</div>
-        <div class="val-chip">
-          <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Verified
-        </div>
-      </div>
-      <div class="val-card reveal d1">
-        <div class="val-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <p class="val-q">"Accepted into Women in Tech Europe, joining a network of founders and operators building the next generation of European tech companies."</p>
-        <div class="val-divider"></div>
-        <div class="val-name"><a href="https://womentecheurope.eu/" target="_blank" rel="noopener">Women in Tech Europe</a></div>
-        <div class="val-role">Accelerator Cohort · womentecheurope.eu</div>
         <div class="val-chip">
           <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           Verified
@@ -1408,6 +1417,37 @@ footer{
   </div>
 </section>
 
+<!-- ████ FAQ ████ -->
+<section class="section faq-section" id="faq">
+  <div class="wrap">
+    <div class="eyebrow reveal">FAQ</div>
+    <h2 class="section-h reveal">Common questions,<br>answered.</h2>
+    <p class="section-sub reveal">If you don't see your question here, reach us directly at <a href="mailto:team@readmissa.com">team@readmissa.com</a>.</p>
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary class="faq-q">What is Readmissa?</summary>
+        <p class="faq-a">Readmissa is an AI-powered post-discharge monitoring platform. It checks in with patients after they leave hospital, extracts clinical signal from natural conversation, and surfaces AI-computed risk scores to clinicians, so at-risk patients are caught before they need to be readmitted.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-q">How does the patient check-in actually work?</summary>
+        <p class="faq-a">Patients have a short, conversational check-in rather than filling out a form. The AI extracts symptoms, vitals, and medication adherence from that conversation automatically, and escalates immediately if a response crosses a clinical threshold.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-q">Is Readmissa built for the NHS specifically?</summary>
+        <p class="faq-a">Readmissa is built with NHS alignment as a core design principle, including FHIR-ready data structures, and is also designed to work with private hospitals and hospital groups more broadly.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-q">How is patient data kept secure?</summary>
+        <p class="faq-a">Clinical data is handled with the same rigour expected of any NHS-aligned health tech platform, with data structured for interoperability and access limited to authorised clinical users. Full data-handling documentation is available on request.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-q">How can my organisation get involved?</summary>
+        <p class="faq-a">NHS trusts, private hospitals, and investors can join the waitlist above and our team will reach out directly to discuss a pilot or partnership.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- ████ FOOTER ████ -->
 <footer>
   <div class="footer-grid">
@@ -1449,6 +1489,14 @@ footer{
 
 <!-- ████ SCRIPTS ████ -->
 <script>
+function rmsScrollTo(id){
+  var el = document.getElementById(id);
+  if(!el) return;
+  var nav = document.getElementById('nav');
+  var navH = nav ? nav.offsetHeight : 64;
+  var y = el.getBoundingClientRect().top + window.pageYOffset - navH;
+  window.scrollTo({top: y, behavior: 'smooth'});
+}
 (function(){
   // Scrolled nav
   var nav=document.getElementById('nav');
@@ -1575,10 +1623,11 @@ document.addEventListener('keydown',function(e){
 
 /* ─── ECG HEARTBEAT ──────────────────────────────────────────────── */
 (function(){
-  var cvs = document.getElementById('rms-ecg');
-  if(!cvs) return;
+  var canvases = document.querySelectorAll('.rms-ecg');
+  if(!canvases.length) return;
   if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
 
+  function initEcg(cvs){
   var ctx  = cvs.getContext('2d');
   var W, H, MID;
 
@@ -1619,7 +1668,7 @@ document.addEventListener('keydown',function(e){
     [1.00,   0]
   ];
 
-  // ── Resize canvas to fill hero ───────────────────────────────
+  // ── Resize canvas to fill its strip ───────────────────────────
   function resize(){
     var dpr = Math.min(window.devicePixelRatio||1,2);
     W = cvs.offsetWidth;
@@ -1627,19 +1676,21 @@ document.addEventListener('keydown',function(e){
     cvs.width  = W * dpr;
     cvs.height = H * dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    MID = H * 0.52; // slightly below vertical centre
+    MID = H * 0.95; // sits near the very bottom (95%) of the section
   }
   window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', function(){ setTimeout(resize, 200); });
+  document.addEventListener('DOMContentLoaded', resize);
   resize();
 
   // ── Scrolling state ──────────────────────────────────────────
-  // We render 2.5 full waveform cycles across the screen width.
+  // We render 2.5 full waveform cycles across the strip width.
   // A "scroll offset" advances each frame so the trace scrolls right→left.
   var CYCLES   = 2.5;          // waveform repetitions visible
   var SPEED    = 0.55;          // px per frame  (feel like ~75 mm/s paper speed)
   var AMPLITUDE= 0;            // set in resize derivative
   var offset   = 0;            // scroll position in px
-  var sparkPhase = 0;           // spark position [0..1] across screen width
+  var sparkPhase = 0;           // spark position [0..1] across strip width
 
   // ── Catmull-Rom interpolation through wave points ────────────
   function catmullPoint(p0,p1,p2,p3,t){
@@ -1671,7 +1722,7 @@ document.addEventListener('keydown',function(e){
   function draw(){
     ctx.clearRect(0,0,W,H);
 
-    AMPLITUDE = H * 0.066; // 6.6% of hero height (70% reduction from original 22%)
+    AMPLITUDE = H * 0.066; // 6.6% of section height (original proportions)
 
     // Advance scroll
     offset = (offset + SPEED) % (W / CYCLES);
@@ -1679,7 +1730,7 @@ document.addEventListener('keydown',function(e){
     var STEPS = W * 2; // sub-pixel resolution
 
     // ── Spark: travels along the ECG line continuously ─────────
-    // sparkPhase is a normalised position [0,1] across screen width
+    // sparkPhase is a normalised position [0,1] across strip width
     // It runs at a faster independent speed so it laps the scroll
     sparkPhase = (sparkPhase + 0.0045) % 1;
     var sparkPx    = sparkPhase * W;
@@ -1788,7 +1839,11 @@ document.addEventListener('keydown',function(e){
     requestAnimationFrame(draw);
   }
   draw();
+  }
+
+  canvases.forEach(initEcg);
 })();
+
 
 /* ─── COOKIE BANNER ─────────────────────────────────────────────────── */
 function rmsCookieInit(){
