@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | Readmissa</title>
+<meta name="description" content="AI-powered post-discharge patient monitoring: how READMISSA LTD uses personal data on readmissa.com.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESET & BASE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--c0);
+  color:var(--text1);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TOKENS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+:root{
+  /* ── Readmissa design system palette ── */
+
+  /* Neutrals & surfaces */
+  --color-white:#FFFFFF;        /* Primary background, cards, primary-button text */
+  --color-surface:#F6F9FB;      /* Mist — subtle alternating section background */
+  --color-surface-2:#ECF2F6;    /* Cloud — card backgrounds, dividers, input fills */
+  --color-border:#E2E8F1;       /* Line — borders, hairlines, table rules */
+
+  /* Ink (text) */
+  --color-ink:#0E1726;          /* Ink 900 — headlines, primary body text */
+  --color-ink-700:#34405A;      /* Ink 700 — standard body text */
+  --color-ink-muted:#5B6B85;    /* Ink 500 — secondary text, captions, metadata */
+  --color-ink-faint:#9AA7BD;    /* Ink 300 — disabled text, placeholders */
+
+  /* Blue — trust and action */
+  --color-indigo:#14213D;       /* Indigo 900 — dark sections, footer, dark CTAs */
+  --color-indigo-700:#27406B;   /* Indigo 700 — gradients, hover on dark */
+  --color-primary:#2E6CF0;      /* Signal Blue — primary CTA, links, active states */
+  --color-primary-hover:#4C82F5;/* Blue 500 — primary hover */
+  --color-primary-soft:#E3EDFD; /* Blue 100 — soft fills behind icons, selected states */
+  --color-primary-tint:#F2F7FE; /* Blue 50 — callout backgrounds, light section tint */
+
+  /* Mint — health and positive */
+  --color-success:#2FA48F;      /* Mint 600 — success text, confirmation */
+  --color-accent:#3BB6A0;       /* Mint 500 — positive accent, check marks */
+  --color-accent-soft:#9BE0CF;  /* Mint 300 — soft success fills, badges */
+  --color-accent-tint:#EAF7F3;  /* Mint 50 — reassurance callouts */
+
+  /* Status — used sparingly */
+  --color-warning:#E5A93C;      /* Amber — "monitor" status, form warnings */
+  --color-danger:#E5564B;       /* Coral — "escalate" status, validation errors */
+
+  /* ── Legacy aliases (rest of the stylesheet still reads these names) ── */
+  --c0:var(--color-white);
+  --c1:var(--color-surface);
+  --c2:var(--color-surface-2);
+  --c3:var(--color-accent-tint);
+
+  --teal:var(--color-indigo);
+  --teal2:var(--color-primary);
+  --teal-dim:rgba(20,33,61,.1);
+  --teal-glow:rgba(20,33,61,.05);
+
+  --accent:var(--color-accent);
+  --accent2:var(--color-primary-hover);
+  --green:var(--color-success);
+  --orange:var(--color-warning);
+  --yellow:var(--color-warning);
+  --light-blue:var(--color-primary-soft);
+
+  --text1:var(--color-ink);
+  --text2:var(--color-ink-700);
+  --text3:var(--color-ink-muted);
+
+  --border:var(--color-border);
+  --border2:rgba(14,23,38,.08);
+
+  /* Radius (spec) */
+  --rad:12px;              /* buttons */
+  --rad-card:16px;         /* cards */
+  --rad-lg:20px;           /* dialogs */
+  --rad-input:10px;        /* inputs */
+  --max:1160px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   NAV
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:64px;
+  display:flex;align-items:center;
+  padding:0 40px;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border2);
+  transition:border-color .3s;
+}
+nav.scrolled{border-color:var(--border)}
+.nav-inner{
+  width:100%;max-width:var(--max);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  height:28px;opacity:.92;
+  filter:brightness(1.1);
+}
+.nav-links{
+  display:flex;align-items:center;gap:36px;list-style:none;
+}
+.nav-links a{
+  font-size:13px;font-weight:500;letter-spacing:.02em;
+  color:var(--text2);transition:color .2s;
+}
+.nav-links a:hover{color:var(--teal)}
+.nav-cta{
+  background:var(--teal);color:#fff;
+  font-size:13px;font-weight:600;letter-spacing:.03em;
+  padding:9px 22px;border-radius:var(--rad);
+  transition:opacity .2s,transform .15s;
+  border:none;cursor:pointer;font-family:'Inter',sans-serif;
+}
+.nav-cta:hover{opacity:.88;transform:translateY(-1px)}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FOOTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+footer{
+  background:var(--teal);
+  border-top:1px solid rgba(255,255,255,.12);
+  padding:60px 40px 40px;
+}
+.footer-grid{
+  max-width:var(--max);margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;
+  padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12);
+  margin-bottom:32px;
+}
+.footer-brand .f-logo{height:24px;margin-bottom:16px;opacity:.7}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.7;max-width:240px}
+.footer-col h5{
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin-bottom:16px;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul a{
+  font-size:13px;color:rgba(255,255,255,.6);
+  transition:color .2s;
+}
+.footer-col ul a:hover{color:#fff}
+.footer-bottom{
+  max-width:var(--max);margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.5)}
+
+
+
+/* ━━ LEGAL PAGES ━━ */
+.legal{padding:112px 40px 88px}
+.legal-inner{max-width:820px;margin:0 auto}
+.legal h1{font-family:'Manrope',sans-serif;font-size:clamp(30px,4.5vw,44px);font-weight:800;line-height:1.15;letter-spacing:-.02em;color:var(--text1);margin-bottom:14px}
+.legal .updated{font-size:13px;color:var(--text3);margin-bottom:28px}
+.legal .lead{font-size:17px;color:var(--text2);line-height:1.7;margin-bottom:24px}
+.legal h2{font-family:'Manrope',sans-serif;font-size:21px;font-weight:700;color:var(--text1);margin:44px 0 14px;letter-spacing:-.01em}
+.legal p{font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:14px}
+.legal ul{margin:0 0 16px 20px;color:var(--text2);font-size:15px;line-height:1.75}
+.legal li{margin-bottom:6px}
+.legal a{color:var(--teal2);text-decoration:underline;text-underline-offset:2px}
+.legal strong{color:var(--text1);font-weight:600}
+.legal code{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--c2);padding:2px 6px;border-radius:6px;color:var(--text1)}
+.legal table{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:14px;border:1px solid var(--border);border-radius:var(--rad);overflow:hidden}
+.legal th,.legal td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--border);line-height:1.6;color:var(--text2)}
+.legal th{background:var(--c1);color:var(--text1);font-weight:600;font-size:13px}
+.legal tr:last-child td,.legal tr:last-child th{border-bottom:none}
+.legal table{display:block;overflow-x:auto}
+.callout{background:var(--color-accent-tint);border:1px solid var(--color-accent-soft);border-radius:var(--rad-card);padding:18px 20px;font-size:15px;line-height:1.7;color:var(--text2);margin:0 0 28px}
+.callout.warn{background:#FDF6E7;border-color:#F0D9A4}
+.draft-note{background:#FFF4E5;border:1px dashed #E5A93C;border-radius:var(--rad);padding:12px 16px;font-size:13px;line-height:1.6;color:#6B4A0F;margin-bottom:28px}
+.tc{background:#FFE9A8;color:#5A3E00;padding:1px 5px;border-radius:4px;font-weight:600;font-size:.92em}
+.nav-links a.cur{color:var(--teal);font-weight:600}
+@media(max-width:960px){.nav-links{display:none}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){nav{padding:0 20px}.legal{padding:96px 20px 64px}.footer-grid{grid-template-columns:1fr}footer{padding:48px 20px 32px}.nav-cta{padding:8px 14px}}
+
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" aria-label="Readmissa home"><img class="nav-logo" src="readmissa-logo.png" alt="Readmissa"></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html" class="cur">Privacy</a></li>
+      <li><a href="cookies.html">Cookies</a></li>
+      <li><a href="terms.html">Terms</a></li>
+    </ul>
+    <a class="nav-cta" href="index.html#waitlist">Get early access</a>
+  </div>
+</nav>
+
+<main class="legal">
+  <div class="legal-inner">
+    <h1>Privacy Policy</h1>
+    <p class="updated"><strong>READMISSA LTD</strong> &middot; readmissa.com &middot; Last updated: 14 December 2026</p>
+
+<p class="lead">This notice explains how READMISSA LTD collects and uses personal data when you visit <strong>readmissa.com</strong> (our product website) or join our early-access waitlist. It is written to meet UK GDPR, the Data Protection Act 2018 and the Privacy and Electronic Communications Regulations 2003 (PECR), as amended by the Data (Use and Access) Act 2025.</p>
+
+<div class="callout"><strong>No patient data on this site.</strong> This website is an information page for a product that helps hospitals follow up with patients after discharge. It does not collect, ask for or store patient or health information. The two demo apps shown on the page use made-up people and run entirely in your browser. Please do not enter any patient or health information in the waitlist form. This notice does not cover any patient data that may be handled in future pilots, which would be covered by separate agreements and notices.</div>
+
+<h2>1. Who we are</h2>
+<p>READMISSA LTD is the <strong>controller</strong> of the personal data described in this notice. That means we decide why and how it is used.</p>
+<table>
+<tr><th>Company</th><td>READMISSA LTD (&ldquo;Readmissa&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;)</td></tr>
+<tr><th>Company number</th><td>16502432 (registered in England and Wales)</td></tr>
+<tr><th>Registered office</th><td>20 Morecambe Street, London SE17 1EB</td></tr>
+<tr><th>Email</th><td><a href="mailto:team@readmissa.com">team@readmissa.com</a></td></tr>
+<tr><th>Data Protection Officer</th><td>We have not appointed a Data Protection Officer, as we are not required to. Please send any privacy questions to team@readmissa.com.</td></tr>
+</table>
+<p>Our separate consultancy website, readmissa.co.uk, has its own privacy notice.</p>
+
+<h2>2. The personal data we collect</h2>
+<table>
+<tr><th>What</th><th>Details</th><th>Where it comes from</th></tr>
+<tr><td><strong>Waitlist form</strong></td><td>Your name, work email address, organisation, the role you select (for example NHS clinician, hospital administrator, private hospital, investor, patient advocate or other) and an optional free-text message.</td><td>You, when you press &ldquo;Send &amp; join the waitlist&rdquo;.</td></tr>
+<tr><td><strong>Emails you send us</strong></td><td>Your email address, name and the content of your message.</td><td>You, if you email team@readmissa.com.</td></tr>
+<tr><td><strong>Technical data</strong></td><td>IP address, browser and device type, the pages and files requested, and the date and time. Created automatically when your browser asks our host for the page.</td><td>Your device, through our website host (GitHub Pages).</td></tr>
+<tr><td><strong>Font requests</strong></td><td>Your IP address and browser details, sent to Google when your browser downloads the website fonts (see section 4).</td><td>Your device.</td></tr>
+</table>
+<p>We do <strong>not</strong> use website analytics, advertising pixels or session recording on this site, and we do not intend to collect special category data (for example health data). Please do not put patient or health information in the waitlist form or in emails to us.</p>
+
+<h2>3. Why we use your data and our lawful basis</h2>
+<table>
+<tr><th>Purpose</th><th>Data used</th><th>Lawful basis (UK GDPR Article 6)</th></tr>
+<tr><td>Adding you to the early-access waitlist and contacting you about Readmissa, including to arrange a conversation or pilot</td><td>Waitlist form data; emails</td><td><strong>Legitimate interests</strong> &ndash; replying to people who ask to hear from us and developing our business. Where you are asking about working with us, also <strong>steps prior to entering a contract</strong> (Art 6(1)(b)).</td></tr>
+<tr><td>Keeping the website available and secure, and preventing abuse</td><td>Technical data</td><td><strong>Legitimate interests</strong> &ndash; running a secure website.</td></tr>
+<tr><td>Displaying the website fonts</td><td>IP address and browser details (sent to Google)</td><td><strong>Legitimate interests</strong> &ndash; showing the site as designed.</td></tr>
+<tr><td>Keeping records and defending legal claims</td><td>Any relevant data</td><td><strong>Legitimate interests</strong>, and <strong>legal obligation</strong> where the law requires us to keep records.</td></tr>
+</table>
+<p>Where we rely on legitimate interests, we have balanced our interests against your rights and expectations. You can ask us for more detail and you have the right to object (section 9). We only contact waitlist members about Readmissa. We do not sell or share your details for other companies&rsquo; marketing. We do not carry out automated decision-making that has legal or similarly significant effects on you.</p>
+
+<h2>4. Who we share your data with</h2>
+<p>We share personal data only where needed, with these service providers, who act on our instructions or under their own terms:</p>
+<table>
+<tr><th>Provider</th><th>What they do</th><th>Location</th></tr>
+<tr><td><strong>Formspree, Inc.</strong></td><td>Receives your waitlist form entry from your browser and forwards it to us by email. It may also see your IP address and browser details. Formspree handles this data under its own privacy policy and terms.</td><td>US &ndash; see section 5</td></tr>
+<tr><td><strong>IONOS SE</strong></td><td>Our business email (team@readmissa.com), where waitlist submissions and your emails arrive.</td><td>Germany (EEA)</td></tr>
+<tr><td><strong>GitHub, Inc.</strong> (GitHub Pages)</td><td>Hosts this website. It receives your IP address and browser details and keeps standard server logs when you load a page.</td><td>US and global network &ndash; see section 5</td></tr>
+<tr><td><strong>Cloudflare, Inc.</strong></td><td>Runs the domain name system (DNS) for readmissa.com, so your browser can find the site. It does not carry the website pages themselves.</td><td>US and global network &ndash; see section 5</td></tr>
+<tr><td><strong>Google (Google Fonts)</strong></td><td>Your browser downloads the fonts used on this site (and in the demo apps) directly from Google&rsquo;s servers, so Google receives your IP address and browser details. We do not send Google anything else and Google Fonts sets no cookies on this site.</td><td>US and global network &ndash; see section 5</td></tr>
+</table>
+<p>We may also share data with our professional advisers (accountants, lawyers, insurers); HMRC, regulators, courts or law enforcement where the law requires; and a buyer or successor if our business is sold or restructured. We do <strong>not</strong> sell your personal data.</p>
+
+<h2>5. International transfers</h2>
+<p>Some of the providers above process data outside the UK, mainly in the United States. When this happens we make sure your data is protected by one of the following:</p>
+<ul>
+<li><strong>UK adequacy regulations</strong> &ndash; the UK recognises the EEA as adequate, so transfers there (for example to IONOS in Germany) need no extra safeguards.</li>
+<li><strong>UK-US Data Bridge</strong> &ndash; for US companies certified to the UK Extension to the EU-US Data Privacy Framework.</li>
+<li>The <strong>UK International Data Transfer Agreement (IDTA)</strong> or the <strong>UK Addendum</strong> to the EU Standard Contractual Clauses, where the recipient is not certified.</li>
+</ul>
+<p>Contact us for more information about the safeguard used for a particular transfer.</p>
+
+<h2>6. How long we keep your data</h2>
+<table>
+<tr><th>Data</th><th>Retention period</th></tr>
+<tr><td>Waitlist entries and emails that do not lead to a pilot or other engagement</td><td>2 years after our last contact with you, or until you ask us to delete them</td></tr>
+<tr><td>Records of a pilot, contract or investment discussion that goes ahead</td><td>As set out in the relevant agreement, and at least as long as the law requires us to keep business records</td></tr>
+<tr><td>Website server logs (GitHub)</td><td>Set by GitHub under its own privacy policy; we do not control or access these</td></tr>
+<tr><td>Form submissions held by Formspree</td><td>Set by Formspree under its own privacy policy and terms</td></tr>
+</table>
+<p>When data is no longer needed we delete it securely or anonymise it.</p>
+
+<h2>7. How we keep your data secure</h2>
+<p>This website is served over an encrypted connection (HTTPS). We use access controls and multi-factor authentication on our accounts where available, limit access to people who need it, and choose providers that offer suitable security commitments. No system is completely secure, but if a personal data breach is likely to result in a risk to you, we will report it to the ICO within 72 hours and tell you without undue delay where the risk is high.</p>
+
+<h2>8. Cookies and similar technologies</h2>
+<p>This site does not set any cookies. When you choose an option in the cookie notice, one small item is saved in your browser to remember your choice. We do not use analytics or advertising cookies. Details are in our <a href="cookies.html">Cookie Policy</a>.</p>
+
+<h2>9. Your rights</h2>
+<p>Under UK GDPR you have the right to:</p>
+<ul>
+<li><strong>Access</strong> &ndash; get a copy of the personal data we hold about you.</li>
+<li><strong>Rectification</strong> &ndash; ask us to correct inaccurate or incomplete data.</li>
+<li><strong>Erasure</strong> &ndash; ask us to delete your data in certain circumstances.</li>
+<li><strong>Restriction</strong> &ndash; ask us to limit how we use your data in certain circumstances.</li>
+<li><strong>Data portability</strong> &ndash; receive data you gave us in a structured, machine-readable format, where we rely on consent or contract and process it by automated means.</li>
+<li><strong>Object</strong> &ndash; object to processing based on legitimate interests. You have an <strong>absolute right to object to direct marketing</strong>.</li>
+<li><strong>Withdraw consent</strong> &ndash; where we rely on consent, withdraw it at any time. This does not affect processing already carried out.</li>
+</ul>
+<p>To use any of these rights, email <a href="mailto:team@readmissa.com">team@readmissa.com</a>. We may ask you to confirm your identity. We will respond within <strong>one month</strong>, which may be extended by up to two further months for complex or numerous requests (we will tell you if so). There is usually no fee.</p>
+
+<h2>10. Complaints</h2>
+<p>If you are unhappy with how we have handled your personal data, please contact us first at team@readmissa.com so we can try to put it right. We will acknowledge your complaint within 30 days and respond without undue delay.</p>
+<p>You also have the right to complain to the <strong>Information Commissioner&rsquo;s Office (ICO)</strong>, the UK data protection regulator:</p>
+<ul>
+<li>Website: <a href="https://ico.org.uk/make-a-complaint" rel="noopener">ico.org.uk/make-a-complaint</a></li>
+<li>Helpline: 0303 123 1113</li>
+<li>Post: Information Commissioner&rsquo;s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF</li>
+</ul>
+
+<h2>11. Children</h2>
+<p>This website is for healthcare organisations, investors and other professionals. It is not aimed at children, and we do not knowingly collect data from anyone under 18. If you think we have, please contact us and we will delete it.</p>
+
+<h2>12. Changes to this notice</h2>
+<p>We may update this notice from time to time. The latest version will always be on this page, with the date it was last updated. If we make significant changes we will tell you where appropriate.</p>
+
+    <p class="updated" style="margin-top:36px">Last updated: 14 December 2026</p>
+  </div>
+</main>
+
+<!-- ████ FOOTER ████ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="f-logo" src="readmissa-logo.png" alt="Readmissa">
+      <p>AI-powered post-discharge patient monitoring. Built for the NHS and beyond. Closing the gap between hospital and home.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Platform</h5>
+      <ul>
+        <li><a href="index.html#platform">Patient app</a></li>
+        <li><a href="index.html#platform">Clinician dashboard</a></li>
+        <li><a href="index.html#features">FHIR integration</a></li>
+        <li><a href="index.html#features">Risk scoring</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="index.html#validation">About</a></li>
+        <li><a href="index.html#validation">Validation</a></li>
+        <li><a href="mailto:team@readmissa.com">Contact</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="cookies.html">Cookie Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Partnerships</h5>
+      <ul>
+        <li><a href="index.html#waitlist">NHS trusts</a></li>
+        <li><a href="index.html#waitlist">Private hospitals</a></li>
+        <li><a href="index.html#waitlist">Investors</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Readmissa Ltd. All rights reserved.</p>
+    <p>Company No. 16502432 &middot; Registered in England &amp; Wales</p>
+  </div>
+</footer>
+
+</body>
+</html>

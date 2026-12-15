@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie Policy | Readmissa</title>
+<meta name="description" content="How readmissa.com uses cookies and similar technologies.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESET & BASE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--c0);
+  color:var(--text1);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TOKENS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+:root{
+  /* ── Readmissa design system palette ── */
+
+  /* Neutrals & surfaces */
+  --color-white:#FFFFFF;        /* Primary background, cards, primary-button text */
+  --color-surface:#F6F9FB;      /* Mist — subtle alternating section background */
+  --color-surface-2:#ECF2F6;    /* Cloud — card backgrounds, dividers, input fills */
+  --color-border:#E2E8F1;       /* Line — borders, hairlines, table rules */
+
+  /* Ink (text) */
+  --color-ink:#0E1726;          /* Ink 900 — headlines, primary body text */
+  --color-ink-700:#34405A;      /* Ink 700 — standard body text */
+  --color-ink-muted:#5B6B85;    /* Ink 500 — secondary text, captions, metadata */
+  --color-ink-faint:#9AA7BD;    /* Ink 300 — disabled text, placeholders */
+
+  /* Blue — trust and action */
+  --color-indigo:#14213D;       /* Indigo 900 — dark sections, footer, dark CTAs */
+  --color-indigo-700:#27406B;   /* Indigo 700 — gradients, hover on dark */
+  --color-primary:#2E6CF0;      /* Signal Blue — primary CTA, links, active states */
+  --color-primary-hover:#4C82F5;/* Blue 500 — primary hover */
+  --color-primary-soft:#E3EDFD; /* Blue 100 — soft fills behind icons, selected states */
+  --color-primary-tint:#F2F7FE; /* Blue 50 — callout backgrounds, light section tint */
+
+  /* Mint — health and positive */
+  --color-success:#2FA48F;      /* Mint 600 — success text, confirmation */
+  --color-accent:#3BB6A0;       /* Mint 500 — positive accent, check marks */
+  --color-accent-soft:#9BE0CF;  /* Mint 300 — soft success fills, badges */
+  --color-accent-tint:#EAF7F3;  /* Mint 50 — reassurance callouts */
+
+  /* Status — used sparingly */
+  --color-warning:#E5A93C;      /* Amber — "monitor" status, form warnings */
+  --color-danger:#E5564B;       /* Coral — "escalate" status, validation errors */
+
+  /* ── Legacy aliases (rest of the stylesheet still reads these names) ── */
+  --c0:var(--color-white);
+  --c1:var(--color-surface);
+  --c2:var(--color-surface-2);
+  --c3:var(--color-accent-tint);
+
+  --teal:var(--color-indigo);
+  --teal2:var(--color-primary);
+  --teal-dim:rgba(20,33,61,.1);
+  --teal-glow:rgba(20,33,61,.05);
+
+  --accent:var(--color-accent);
+  --accent2:var(--color-primary-hover);
+  --green:var(--color-success);
+  --orange:var(--color-warning);
+  --yellow:var(--color-warning);
+  --light-blue:var(--color-primary-soft);
+
+  --text1:var(--color-ink);
+  --text2:var(--color-ink-700);
+  --text3:var(--color-ink-muted);
+
+  --border:var(--color-border);
+  --border2:rgba(14,23,38,.08);
+
+  /* Radius (spec) */
+  --rad:12px;              /* buttons */
+  --rad-card:16px;         /* cards */
+  --rad-lg:20px;           /* dialogs */
+  --rad-input:10px;        /* inputs */
+  --max:1160px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   NAV
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:64px;
+  display:flex;align-items:center;
+  padding:0 40px;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border2);
+  transition:border-color .3s;
+}
+nav.scrolled{border-color:var(--border)}
+.nav-inner{
+  width:100%;max-width:var(--max);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  height:28px;opacity:.92;
+  filter:brightness(1.1);
+}
+.nav-links{
+  display:flex;align-items:center;gap:36px;list-style:none;
+}
+.nav-links a{
+  font-size:13px;font-weight:500;letter-spacing:.02em;
+  color:var(--text2);transition:color .2s;
+}
+.nav-links a:hover{color:var(--teal)}
+.nav-cta{
+  background:var(--teal);color:#fff;
+  font-size:13px;font-weight:600;letter-spacing:.03em;
+  padding:9px 22px;border-radius:var(--rad);
+  transition:opacity .2s,transform .15s;
+  border:none;cursor:pointer;font-family:'Inter',sans-serif;
+}
+.nav-cta:hover{opacity:.88;transform:translateY(-1px)}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FOOTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+footer{
+  background:var(--teal);
+  border-top:1px solid rgba(255,255,255,.12);
+  padding:60px 40px 40px;
+}
+.footer-grid{
+  max-width:var(--max);margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;
+  padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12);
+  margin-bottom:32px;
+}
+.footer-brand .f-logo{height:24px;margin-bottom:16px;opacity:.7}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.7;max-width:240px}
+.footer-col h5{
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin-bottom:16px;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul a{
+  font-size:13px;color:rgba(255,255,255,.6);
+  transition:color .2s;
+}
+.footer-col ul a:hover{color:#fff}
+.footer-bottom{
+  max-width:var(--max);margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.5)}
+
+
+
+/* ━━ LEGAL PAGES ━━ */
+.legal{padding:112px 40px 88px}
+.legal-inner{max-width:820px;margin:0 auto}
+.legal h1{font-family:'Manrope',sans-serif;font-size:clamp(30px,4.5vw,44px);font-weight:800;line-height:1.15;letter-spacing:-.02em;color:var(--text1);margin-bottom:14px}
+.legal .updated{font-size:13px;color:var(--text3);margin-bottom:28px}
+.legal .lead{font-size:17px;color:var(--text2);line-height:1.7;margin-bottom:24px}
+.legal h2{font-family:'Manrope',sans-serif;font-size:21px;font-weight:700;color:var(--text1);margin:44px 0 14px;letter-spacing:-.01em}
+.legal p{font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:14px}
+.legal ul{margin:0 0 16px 20px;color:var(--text2);font-size:15px;line-height:1.75}
+.legal li{margin-bottom:6px}
+.legal a{color:var(--teal2);text-decoration:underline;text-underline-offset:2px}
+.legal strong{color:var(--text1);font-weight:600}
+.legal code{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--c2);padding:2px 6px;border-radius:6px;color:var(--text1)}
+.legal table{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:14px;border:1px solid var(--border);border-radius:var(--rad);overflow:hidden}
+.legal th,.legal td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--border);line-height:1.6;color:var(--text2)}
+.legal th{background:var(--c1);color:var(--text1);font-weight:600;font-size:13px}
+.legal tr:last-child td,.legal tr:last-child th{border-bottom:none}
+.legal table{display:block;overflow-x:auto}
+.callout{background:var(--color-accent-tint);border:1px solid var(--color-accent-soft);border-radius:var(--rad-card);padding:18px 20px;font-size:15px;line-height:1.7;color:var(--text2);margin:0 0 28px}
+.callout.warn{background:#FDF6E7;border-color:#F0D9A4}
+.draft-note{background:#FFF4E5;border:1px dashed #E5A93C;border-radius:var(--rad);padding:12px 16px;font-size:13px;line-height:1.6;color:#6B4A0F;margin-bottom:28px}
+.tc{background:#FFE9A8;color:#5A3E00;padding:1px 5px;border-radius:4px;font-weight:600;font-size:.92em}
+.nav-links a.cur{color:var(--teal);font-weight:600}
+@media(max-width:960px){.nav-links{display:none}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){nav{padding:0 20px}.legal{padding:96px 20px 64px}.footer-grid{grid-template-columns:1fr}footer{padding:48px 20px 32px}.nav-cta{padding:8px 14px}}
+
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" aria-label="Readmissa home"><img class="nav-logo" src="readmissa-logo.png" alt="Readmissa"></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="cookies.html" class="cur">Cookies</a></li>
+      <li><a href="terms.html">Terms</a></li>
+    </ul>
+    <a class="nav-cta" href="index.html#waitlist">Get early access</a>
+  </div>
+</nav>
+
+<main class="legal">
+  <div class="legal-inner">
+    <h1>Cookie Policy</h1>
+    <p class="updated"><strong>READMISSA LTD</strong> &middot; readmissa.com &middot; Last updated: 14 December 2026</p>
+
+<p class="lead">This policy explains how readmissa.com uses cookies and similar technologies, and how you can control them. Read it alongside our <a href="privacy.html">Privacy Policy</a>.</p>
+
+<div class="callout"><strong>In short:</strong> this website does not set any cookies and does not use analytics, advertising or tracking tools. The only thing it stores on your device is one small item that remembers your answer to the cookie notice, and only after you have clicked a button.</div>
+
+<h2>1. What are cookies and similar technologies?</h2>
+<p>Cookies are small text files placed on your device when you visit a website. Similar technologies include local storage, pixels, tags and scripts that store information on your device or read information from it. The law treats them in the same way, so in this policy we call them all &ldquo;cookies&rdquo;.</p>
+<p>Under the Privacy and Electronic Communications Regulations 2003 (PECR), as amended by the Data (Use and Access) Act 2025, we must ask for your consent before storing or accessing information on your device, unless it is strictly necessary for a service you have asked for or another legal exemption applies.</p>
+
+<h2>2. What this website stores on your device</h2>
+<table>
+<tr><th>Name</th><th>Provider</th><th>Type</th><th>Purpose</th><th>Duration</th></tr>
+<tr><td><code>rms_cookie_v1</code></td><td>Readmissa (this site)</td><td>Local storage (not a cookie). Value: <code>accepted</code> or <code>declined</code></td><td>Remembers the choice you made in the cookie notice so we do not ask you again on every visit. Only saved when you click a button in the notice. This is information needed to honour your choice, so we treat it as strictly necessary.</td><td>Until you clear your browser data</td></tr>
+</table>
+<p>That is the only item. We checked the live site: it sets no cookies of its own, and our host (GitHub Pages) and our form provider (Formspree) do not set cookies on this site.</p>
+
+<h2>3. What we do not use</h2>
+<ul>
+<li>No analytics tools (such as Google Analytics) and no session recording.</li>
+<li>No advertising or social media tracking pixels or tags.</li>
+<li>No embedded videos, maps or social media widgets.</li>
+</ul>
+<p>Because we use no optional cookies, your choice in the cookie notice does not change what the site does. If we add any optional cookies in future, we will update this policy, load them only after you agree, and make accepting and rejecting equally easy.</p>
+
+<h2>4. Third-party requests that are not cookies</h2>
+<table>
+<tr><th>Provider</th><th>What happens</th></tr>
+<tr><td><strong>Google Fonts</strong> (fonts.googleapis.com, fonts.gstatic.com)</td><td>Our pages, and the two demo apps shown on them, load their fonts directly from Google&rsquo;s servers. This sets no cookies, but Google receives your IP address and browser details. See our <a href="privacy.html">Privacy Policy</a>.</td></tr>
+<tr><td><strong>Formspree</strong> (formspree.io)</td><td>Contacted only when you submit the waitlist form, to deliver your entry to us. It is not contacted when you just browse.</td></tr>
+</table>
+
+<h2>5. The demo apps</h2>
+<p>The patient and clinician demos on our home page are examples that run inside the page. They use made-up people and data, store nothing on your device and send nothing to us.</p>
+
+<h2>6. Managing cookies in your browser</h2>
+<p>Most browsers let you view, block and delete cookies and site data. To clear the item above, delete this site&rsquo;s data in your browser settings.</p>
+<ul>
+<li>Chrome: <a href="https://support.google.com/chrome/answer/95647" rel="noopener">support.google.com/chrome/answer/95647</a></li>
+<li>Safari: <a href="https://support.apple.com/en-gb/guide/safari/sfri11471/mac" rel="noopener">support.apple.com/en-gb/guide/safari/sfri11471/mac</a></li>
+<li>Firefox: <a href="https://support.mozilla.org/kb/enhanced-tracking-protection-firefox-desktop" rel="noopener">support.mozilla.org/kb/enhanced-tracking-protection-firefox-desktop</a></li>
+<li>Edge: <a href="https://support.microsoft.com/en-gb/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" rel="noopener">support.microsoft.com</a></li>
+</ul>
+
+<h2>7. Contact us</h2>
+<p>Questions about cookies? Email <a href="mailto:team@readmissa.com">team@readmissa.com</a>. For your wider privacy rights, including how to complain to the Information Commissioner&rsquo;s Office (ICO), see our <a href="privacy.html">Privacy Policy</a>.</p>
+
+    <p class="updated" style="margin-top:36px">Last updated: 14 December 2026</p>
+  </div>
+</main>
+
+<!-- ████ FOOTER ████ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="f-logo" src="readmissa-logo.png" alt="Readmissa">
+      <p>AI-powered post-discharge patient monitoring. Built for the NHS and beyond. Closing the gap between hospital and home.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Platform</h5>
+      <ul>
+        <li><a href="index.html#platform">Patient app</a></li>
+        <li><a href="index.html#platform">Clinician dashboard</a></li>
+        <li><a href="index.html#features">FHIR integration</a></li>
+        <li><a href="index.html#features">Risk scoring</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="index.html#validation">About</a></li>
+        <li><a href="index.html#validation">Validation</a></li>
+        <li><a href="mailto:team@readmissa.com">Contact</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="cookies.html">Cookie Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Partnerships</h5>
+      <ul>
+        <li><a href="index.html#waitlist">NHS trusts</a></li>
+        <li><a href="index.html#waitlist">Private hospitals</a></li>
+        <li><a href="index.html#waitlist">Investors</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Readmissa Ltd. All rights reserved.</p>
+    <p>Company No. 16502432 &middot; Registered in England &amp; Wales</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -671,6 +671,24 @@ nav.scrolled{border-color:var(--border)}
 .val-name a{color:inherit;text-decoration:none;border-bottom:1px solid var(--border);transition:border-color .2s,color .2s}
 .val-name a:hover{color:var(--teal2);border-color:var(--teal2)}
 
+/* Patient-quote carousel (validation section) - mirrors .val-card anatomy */
+.pt-card{display:flex;flex-direction:column;min-width:0}
+.pt-spacer{height:14px;margin-bottom:20px;flex:none}
+.pt-viewport{overflow:hidden;flex:1;touch-action:pan-y}
+.pt-track{display:flex;height:100%;transition:transform .7s ease;will-change:transform}
+.pt-slide{flex:0 0 100%;min-width:0;margin:0;display:flex;flex-direction:column}
+.pt-slide figcaption{margin:0}
+.pt-slide .val-q{flex:none}
+.pt-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;min-height:26px}
+.pt-src{font-size:11px;color:var(--text3);text-decoration:none;border-bottom:1px solid var(--border);transition:border-color .2s,color .2s;white-space:nowrap}
+.pt-src:hover{color:var(--teal2);border-color:var(--teal2)}
+.pt-dots{display:flex;align-items:center;gap:6px;margin-left:auto}
+.pt-dot{width:6px;height:6px;border-radius:50%;border:none;padding:0;background:var(--border);cursor:pointer;transition:background .2s}
+.pt-dot.active{background:var(--teal2)}
+.pt-dot:focus-visible,.pt-src:focus-visible{outline:2px solid var(--teal2);outline-offset:3px}
+.pt-note{font-size:12px;color:var(--text3);line-height:1.5;margin-top:16px}
+@media(prefers-reduced-motion:reduce){.pt-track{transition:none}}
+
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    CTA / WAITLIST
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
@@ -875,6 +893,9 @@ footer{
 @media(prefers-reduced-motion:reduce){
   .ecg-strip,.rms-ecg{display:none}
 }
+@media(max-width:768px){
+  .ecg-strip,.rms-ecg{display:none}
+}
 
 /* ━━ COOKIE BANNER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 #rms-cookie{
@@ -1062,7 +1083,6 @@ footer{
     <span class="ticker-item"><span class="dot"></span>Private Hospital Pilots</span>
     <span class="ticker-item hi"><span class="dot"></span>Health Tech Enterprise · Cambridge</span>
     <span class="ticker-item"><span class="dot"></span>EF London Fall 2026</span>
-    <span class="ticker-item hi"><span class="dot"></span>OVH Cloud Accelerator</span>
     <span class="ticker-item"><span class="dot"></span>Women in Tech Europe</span>
     <!-- duplicate for seamless loop -->
     <span class="ticker-item hi"><span class="dot"></span>NHS-Aligned Architecture</span>
@@ -1075,7 +1095,6 @@ footer{
     <span class="ticker-item"><span class="dot"></span>Private Hospital Pilots</span>
     <span class="ticker-item hi"><span class="dot"></span>Health Tech Enterprise · Cambridge</span>
     <span class="ticker-item"><span class="dot"></span>EF London Fall 2026</span>
-    <span class="ticker-item hi"><span class="dot"></span>OVH Cloud Accelerator</span>
     <span class="ticker-item"><span class="dot"></span>Women in Tech Europe</span>
   </div>
 </div>
@@ -1108,65 +1127,14 @@ footer{
   </div>
 </section>
 
-<!-- ████ PRODUCT ████ -->
-<section class="section" id="platform">
-  <div class="wrap">
-    <div class="eyebrow reveal">The Platform</div>
-    <h2 class="section-h reveal">Two apps. One continuous care loop.</h2>
-    <p class="section-sub reveal">Each side gets exactly what they need without adding a single manual step to anyone's workflow.</p>
-    <div class="product-grid">
-      <div class="product-card reveal">
-        <div class="product-card-top">
-          <div class="product-badge badge-patient">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            For patients
-          </div>
-          <div class="product-icon icon-teal">
-            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-          </div>
-          <h3 class="product-h">A daily check-in that<br>feels like a conversation</h3>
-          <p class="product-p">Every morning the AI companion asks how you're doing; pain, sleep, medication, symptoms. It listens, responds naturally, and knows when something needs escalating. No forms. No survey fatigue.</p>
-        </div>
-        <div class="product-tags">
-          <span class="ptag">AI companion (GPT-4o)</span>
-          <span class="ptag">Symptom tracking</span>
-          <span class="ptag">Medication reminders</span>
-          <span class="ptag">Recovery milestones</span>
-          <span class="ptag">Urgent escalation</span>
-        </div>
-      </div>
-      <div class="product-card reveal d1">
-        <div class="product-card-top">
-          <div class="product-badge badge-clinician">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-            For clinicians
-          </div>
-          <div class="product-icon icon-slate">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          </div>
-          <h3 class="product-h">A dashboard that surfaces<br>what actually matters</h3>
-          <p class="product-p">Your patient list sorted by AI-computed risk score. The patients who need attention today are at the top. One tap to see the full picture: vitals trend, check-in summary, AI-generated clinical notes.</p>
-        </div>
-        <div class="product-tags">
-          <span class="ptag">Risk scoring engine</span>
-          <span class="ptag">AI clinical summaries</span>
-          <span class="ptag">Suggested actions</span>
-          <span class="ptag">Alert workflows</span>
-          <span class="ptag">FHIR-ready</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ████ MOCKUP SHOWCASE ████ -->
-<section class="section mockup-section">
+<!-- ████ PLATFORM + LIVE DEMOS (merged) ████ -->
+<section class="section mockup-section" id="platform">
   <div class="ecg-strip" aria-hidden="true"><canvas class="rms-ecg"></canvas></div>
   <div class="wrap">
     <div class="mockup-header">
-      <div class="eyebrow reveal">Live Product</div>
-      <h2 class="section-h reveal">See the platform in action.</h2>
-      <p class="section-sub reveal">Interactive prototypes built and demo-ready. Explore both sides of the care loop below.</p>
+      <div class="eyebrow reveal">The Platform</div>
+      <h2 class="section-h reveal">Two apps. One continuous care loop.</h2>
+      <p class="section-sub reveal">Each side gets exactly what they need without adding a single manual step to anyone's workflow. Interactive prototypes built and demo-ready. Explore both sides of the care loop below.</p>
       <div class="tab-bar">
         <button class="tab-btn active" id="tabPatient" onclick="switchTab('patient')">Patient App</button>
         <button class="tab-btn" id="tabClinician" onclick="switchTab('clinician')">Clinician Dashboard</button>
@@ -1191,7 +1159,7 @@ footer{
         <div class="mockup-info">
           <div class="info-label">Patient Experience</div>
           <h3 class="info-h">Conversational. Calm. Clinically aware.</h3>
-          <p class="info-p">The app is designed to feel like a daily check-in with someone who actually knows you, not a clinical survey. The AI extracts structured data from natural conversation, no form-filling required.</p>
+          <p class="info-p">The app is designed to feel like a daily check-in with someone who actually knows you, not a clinical survey. The AI extracts structured data from natural conversation, no form-filling required. Every morning the AI companion asks how you're doing; pain, sleep, medication, symptoms.</p>
           <div class="feature-list">
             <div class="feature-row">
               <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -1208,6 +1176,14 @@ footer{
             <div class="feature-row">
               <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
               <span class="feature-text">Medication adherence & recovery tracking</span>
+            </div>
+            <div class="feature-row">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="feature-text">AI companion (GPT-4o)</span>
+            </div>
+            <div class="feature-row">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="feature-text">Recovery milestones</span>
             </div>
           </div>
         </div>
@@ -1230,7 +1206,7 @@ footer{
         <div class="mockup-info">
           <div class="info-label">Clinician Experience</div>
           <h3 class="info-h">Prioritised. Actionable. Zero admin overhead.</h3>
-          <p class="info-p">The dashboard is designed around the reality of busy clinical teams.</br>No time to read 40 patient notes. Risk scoring surfaces the patients who need attention today, with AI summaries already prepared.</p>
+          <p class="info-p">The dashboard is designed around the reality of busy clinical teams.</br>No time to read 40 patient notes. Risk scoring surfaces the patients who need attention today, with AI summaries already prepared. One tap to see the full picture: vitals trend, check-in summary, AI-generated clinical notes.</p>
           <div class="feature-list">
             <div class="feature-row">
               <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -1248,6 +1224,18 @@ footer{
               <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
               <span class="feature-text">Suggested escalation actions &amp; alerts</span>
             </div>
+            <div class="feature-row">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="feature-text">Vitals trend &amp; check-in summary</span>
+            </div>
+            <div class="feature-row">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="feature-text">Alert workflows</span>
+            </div>
+            <div class="feature-row">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="feature-text">FHIR-ready</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1262,20 +1250,6 @@ footer{
     <h2 class="section-h reveal">Built on zero manual input.<br>By design.</h2>
     <p class="section-sub reveal">Every competitor asks someone to do something extra. Readmissa is built on the principle that the data flows automatically from patient to clinician, frictionlessly.</p>
     <div class="features-grid">
-      <div class="feat-card reveal">
-        <div class="feat-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div class="feat-h">Zero manual data entry</div>
-        <div class="feat-p">The AI extracts clinical data from natural conversation. Patients talk; Readmissa structures. No ticking boxes, no survey fatigue.</div>
-      </div>
-      <div class="feat-card reveal d1">
-        <div class="feat-icon">
-          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        </div>
-        <div class="feat-h">Risk scoring updated daily</div>
-        <div class="feat-p">Each patient gets a score recalculated after every check-in. The most at-risk always surface to the top, no manual sorting required.</div>
-      </div>
       <div class="feat-card reveal d2">
         <div class="feat-icon">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -1289,13 +1263,6 @@ footer{
         </div>
         <div class="feat-h">NHS FHIR-ready architecture</div>
         <div class="feat-p">Built to integrate with NHS systems from day one. FHIR compliance isn't a roadmap item, it's foundational to the architecture.</div>
-      </div>
-      <div class="feat-card reveal d1">
-        <div class="feat-icon">
-          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-        </div>
-        <div class="feat-h">Both sides of the discharge</div>
-        <div class="feat-p">Patient app and clinician dashboard in a single platform. No integration required, the data loop is built in from the ground up.</div>
       </div>
       <div class="feat-card reveal d2">
         <div class="feat-icon">
@@ -1316,57 +1283,69 @@ footer{
     <p class="section-sub reveal">Clinical credibility embedded from day one, not bolted on as an afterthought.</p>
     <div class="val-grid">
       <div class="val-card reveal">
-        <div class="val-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
         <p class="val-q">"Readmissa directly addresses one of the NHS's most financially draining challenges, preventable readmissions. It sits squarely within the strategic priorities of the NHS 10-Year Plan."</p>
         <div class="val-divider"></div>
         <div class="val-name">Health Tech Enterprise</div>
         <div class="val-role">Letter of Support · June 2026 · Cambridge</div>
-        <div class="val-chip">
-          <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Verified
-        </div>
       </div>
       <div class="val-card reveal d1">
-        <div class="val-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
         <p class="val-q">"NHS Critical Care co-founder with lived experience of fragmented post-discharge care. Plus a commercial track record with £1M+ revenue impact, exactly the profile that makes this credible."</p>
         <div class="val-divider"></div>
         <div class="val-name">Michela Seki Narsi</div>
         <div class="val-role">CEO & Co-Founder · Biomedical Science background</div>
-        <div class="val-chip">
-          <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Co-founder & Living Experience
-        </div>
       </div>
-      <div class="val-card reveal">
-        <div class="val-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <div class="val-card pt-card reveal d1" id="ptCarousel" role="region" aria-roledescription="carousel" aria-label="What patients say about life after discharge">
+        <div class="pt-viewport">
+          <div class="pt-track">
+          <figure class="pt-slide" role="group" aria-roledescription="slide" aria-label="1 of 5" data-src="https://nds.healthwatch.co.uk/sites/default/files/reports_library/People%E2%80%99s%20experiences%20of%20leaving%20hospital%20in%20Oxfordshire%20-%20final%20report.pdf">
+            <blockquote class="val-q">"I felt extremely alone and frightened. I felt abandoned and my husband wasn&rsquo;t sure what he should be doing to help."</blockquote>
+            <div class="val-divider"></div>
+            <figcaption>
+              <div class="val-name">Patient</div>
+              <div class="val-role">Healthwatch Oxfordshire · Nov 2024</div>
+            </figcaption>
+          </figure>
+          <figure class="pt-slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true" data-src="https://cds.bromley.gov.uk/documents/s10908/">
+            <blockquote class="val-q">"On discharge I was rather abandoned. I was still unwell the day after discharge and I had no idea who to contact. No after care was even discussed."</blockquote>
+            <div class="val-divider"></div>
+            <figcaption>
+              <div class="val-name">Patient</div>
+              <div class="val-role">Bromley LINk · 2011</div>
+            </figcaption>
+          </figure>
+          <figure class="pt-slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true" data-src="https://nds.healthwatch.co.uk/sites/default/files/reports_library/People%E2%80%99s%20experiences%20of%20leaving%20hospital%20in%20Oxfordshire%20-%20final%20report.pdf">
+            <blockquote class="val-q">"I had an infection which wasn&rsquo;t picked up and had another 3 1/2 weeks back in hospital."</blockquote>
+            <div class="val-divider"></div>
+            <figcaption>
+              <div class="val-name">Patient</div>
+              <div class="val-role">Healthwatch Oxfordshire · Nov 2024</div>
+            </figcaption>
+          </figure>
+          <figure class="pt-slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true" data-src="https://nds.healthwatch.co.uk/sites/default/files/reports_library/People%E2%80%99s%20experiences%20of%20leaving%20hospital%20in%20Oxfordshire%20-%20final%20report.pdf">
+            <blockquote class="val-q">"No contact was made from either the hospital or the GP. I was in shock from the surgery and could have done with some support even if by phone."</blockquote>
+            <div class="val-divider"></div>
+            <figcaption>
+              <div class="val-name">Patient</div>
+              <div class="val-role">Healthwatch Oxfordshire · Nov 2024</div>
+            </figcaption>
+          </figure>
+          <figure class="pt-slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true" data-src="https://nds.healthwatch.co.uk/sites/default/files/reports_library/20230802_Sunderland_Your%20experiences%20of%20hospital%20discharge%20July%202023.pdf">
+            <blockquote class="val-q">"I was discharged with no explanation, barely any support given other than 1 referral that took 5 months to be seen, symptoms got worse with no advice on what to do."</blockquote>
+            <div class="val-divider"></div>
+            <figcaption>
+              <div class="val-name">Patient (female, 25&ndash;34)</div>
+              <div class="val-role">Healthwatch Sunderland · July 2023</div>
+            </figcaption>
+          </figure>
+          </div>
         </div>
-        <p class="val-q">"Selected for the OVH Cloud Startup Accelerator, backed with €10,000 in cloud credits to help us scale our infrastructure as we move from prototype to pilot."</p>
-        <div class="val-divider"></div>
-        <div class="val-name">OVH Cloud Startup Accelerator</div>
-        <div class="val-role">€10,000 Cloud Credits · Accepted 2026</div>
-        <div class="val-chip">
-          <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Verified
+        <div class="pt-foot">
+          <a class="pt-src" id="ptSrc" href="https://nds.healthwatch.co.uk/sites/default/files/reports_library/People%E2%80%99s%20experiences%20of%20leaving%20hospital%20in%20Oxfordshire%20-%20final%20report.pdf" target="_blank" rel="noopener noreferrer">View source report</a>
+          <div class="pt-dots"><button type="button" class="pt-dot active" aria-label="Show quote 1"></button><button type="button" class="pt-dot" aria-label="Show quote 2"></button><button type="button" class="pt-dot" aria-label="Show quote 3"></button><button type="button" class="pt-dot" aria-label="Show quote 4"></button><button type="button" class="pt-dot" aria-label="Show quote 5"></button></div>
         </div>
       </div>
     </div>
+    <p class="pt-note reveal">Quotes from published patient-feedback reports by Healthwatch and its predecessor LINk. They are independent of Readmissa; the patients quoted have not endorsed it.</p>
   </div>
 </section>
 
@@ -1425,14 +1404,6 @@ footer{
     <p class="section-sub reveal">If you don't see your question here, reach us directly at <a href="mailto:team@readmissa.com">team@readmissa.com</a>.</p>
     <div class="faq-list">
       <details class="faq-item reveal">
-        <summary class="faq-q">What is Readmissa?</summary>
-        <p class="faq-a">Readmissa is an AI-powered post-discharge monitoring platform. It checks in with patients after they leave hospital, extracts clinical signal from natural conversation, and surfaces AI-computed risk scores to clinicians, so at-risk patients are caught before they need to be readmitted.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary class="faq-q">How does the patient check-in actually work?</summary>
-        <p class="faq-a">Patients have a short, conversational check-in rather than filling out a form. The AI extracts symptoms, vitals, and medication adherence from that conversation automatically, and escalates immediately if a response crosses a clinical threshold.</p>
-      </details>
-      <details class="faq-item reveal">
         <summary class="faq-q">Is Readmissa built for the NHS specifically?</summary>
         <p class="faq-a">Readmissa is built with NHS alignment as a core design principle, including FHIR-ready data structures, and is also designed to work with private hospitals and hospital groups more broadly.</p>
       </details>
@@ -1467,9 +1438,11 @@ footer{
     <div class="footer-col">
       <h5>Company</h5>
       <ul>
-        <li><a href="#validation">About</a></li>
         <li><a href="#validation">Validation</a></li>
-        <li><a href="mailto:hello@readmissa.com">Contact</a></li>
+        <li><a href="mailto:team@readmissa.com">Contact</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="cookies.html">Cookie Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -1610,7 +1583,7 @@ function doSubmit(){
   .catch(function(){
     btn.classList.remove('loading');
     btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send — join the waitlist';
-    alert('Network error. Please check your connection and try again, or email us directly at hello@readmissa.com');
+    alert('Network error. Please check your connection and try again, or email us directly at team@readmissa.com');
   });
 }
 
@@ -1845,6 +1818,52 @@ document.addEventListener('keydown',function(e){
 })();
 
 
+/* ─── PATIENT QUOTES CAROUSEL ───────────────────────────────────────── */
+(function(){
+  var root=document.getElementById('ptCarousel');
+  if(!root) return;
+  var track=root.querySelector('.pt-track');
+  var slides=root.querySelectorAll('.pt-slide');
+  var dots=root.querySelectorAll('.pt-dot');
+  var vp=root.querySelector('.pt-viewport');
+  var n=slides.length, cur=0, timer=null, hold=false;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i){
+    cur=(i+n)%n;
+    track.style.transform='translateX(-'+(cur*100)+'%)';
+    for(var k=0;k<n;k++){
+      var on=(k===cur);
+      slides[k].setAttribute('aria-hidden',on?'false':'true');
+      dots[k].classList.toggle('active',on);
+      if(on) dots[k].setAttribute('aria-current','true'); else dots[k].removeAttribute('aria-current');
+    }
+    syncSrc();
+  }
+  var src=document.getElementById('ptSrc');
+  function syncSrc(){ var u=slides[cur].getAttribute('data-src'); if(src&&u){ src.href=u; src.setAttribute('aria-label','View source report for quote '+(cur+1)+' of '+n); } }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} }
+  function start(){
+    stop();
+    if(reduce||hold||document.hidden) return;
+    timer=setInterval(function(){ show(cur+1); },7000);
+  }
+  for(var d=0;d<n;d++){ (function(k){ dots[k].addEventListener('click',function(){ show(k); start(); }); })(d); }
+  root.addEventListener('mouseenter',function(){ hold=true; stop(); });
+  root.addEventListener('mouseleave',function(){ hold=false; start(); });
+  root.addEventListener('focusin',function(){ hold=true; stop(); });
+  root.addEventListener('focusout',function(){ hold=false; start(); });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else start(); });
+  var x0=null;
+  vp.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; stop(); },{passive:true});
+  vp.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>40) show(cur+(dx<0?1:-1));
+    start();
+  },{passive:true});
+  show(0); start();
+})();
+
 /* ─── COOKIE BANNER ─────────────────────────────────────────────────── */
 function rmsCookieInit(){
   var KEY='rms_cookie_v1';
@@ -1872,8 +1891,8 @@ if(document.readyState==='loading'){
 <!-- ████ COOKIE BANNER ████ -->
 <div id="rms-cookie" role="dialog" aria-label="Cookie preferences" style="display:none">
   <div class="rms-ck-text">
-    <strong>This site uses cookies</strong>
-    We use essential cookies to keep the site running and optional analytics to understand how visitors interact with Readmissa. <a href="#" onclick="return false">Privacy&nbsp;Policy</a>.
+    <strong>Cookies on this site</strong>
+    This site uses only strictly necessary storage and no tracking cookies. Read our <a href="privacy.html">Privacy&nbsp;Policy</a> and <a href="cookies.html">Cookie&nbsp;Policy</a>.
   </div>
   <div class="rms-ck-btns">
     <button class="rms-ck-decline" onclick="rmsCookieSet('declined')">Decline</button>
